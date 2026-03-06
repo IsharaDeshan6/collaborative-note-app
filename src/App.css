@@ -1,0 +1,86 @@
+/* React Quill Editor Custom Styles */
+.quill {
+  background: transparent;
+}
+
+.ql-toolbar {
+  border: none !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--card));
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.ql-container {
+  border: none !important;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.ql-editor {
+  min-height: 500px;
+  padding: 1.5rem;
+  color: hsl(var(--foreground));
+}
+
+.ql-editor.ql-blank::before {
+  color: hsl(var(--muted-foreground));
+  font-style: normal;
+}
+
+.ql-toolbar button {
+  color: hsl(var(--foreground)) !important;
+}
+
+.ql-toolbar button:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+.ql-toolbar button.ql-active {
+  color: hsl(var(--primary)) !important;
+}
+
+.ql-toolbar .ql-stroke {
+  stroke: hsl(var(--foreground)) !important;
+}
+
+.ql-toolbar .ql-fill {
+  fill: hsl(var(--foreground)) !important;
+}
+
+.ql-toolbar button:hover .ql-stroke {
+  stroke: hsl(var(--primary)) !important;
+}
+
+.ql-toolbar button:hover .ql-fill {
+  fill: hsl(var(--primary)) !important;
+}
+
+.ql-toolbar button.ql-active .ql-stroke {
+  stroke: hsl(var(--primary)) !important;
+}
+
+.ql-toolbar button.ql-active .ql-fill {
+  fill: hsl(var(--primary)) !important;
+}
+
+.ql-picker-label {
+  color: hsl(var(--foreground)) !important;
+}
+
+.ql-picker-options {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+.ql-picker-item {
+  color: hsl(var(--foreground)) !important;
+}
+
+.ql-picker-item:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Dark mode compatibility */
+.dark .ql-editor {
+  color: hsl(var(--foreground));
+}
