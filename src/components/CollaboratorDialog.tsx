@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import type { Collaborator } from '@/types/note'
 import type { User } from '@/types/user'
 import { authService } from '@/services/authService'
+import { useAuth } from '@/hooks/useAuth'
 import {
   Dialog,
   DialogContent,
@@ -31,6 +32,7 @@ export default function CollaboratorDialog({
   onAddCollaborator,
   onRemoveCollaborator,
 }: CollaboratorDialogProps) {
+  const { user: currentUser } = useAuth()
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [allUsers, setAllUsers] = useState<User[]>([])
@@ -55,8 +57,10 @@ export default function CollaboratorDialog({
   const filteredUsers = allUsers.filter((user) => {
     const search = searchTerm.toLowerCase()
     const isAlreadyCollaborator = collaborators.some((c) => c.email === user.email)
+    const isCurrentUser = currentUser && user.email === currentUser.email
     return (
       !isAlreadyCollaborator &&
+      !isCurrentUser &&
       (user.name.toLowerCase().includes(search) || user.email.toLowerCase().includes(search))
     )
   })
@@ -72,8 +76,9 @@ export default function CollaboratorDialog({
       setSearchTerm('')
       setShowUserList(false)
       toast.success('Collaborator added successfully')
-    } catch {
-      toast.error('Failed to add collaborator')
+    } catch (error: unknown) {
+      const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to add collaborator'
+      toast.error(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -88,8 +93,9 @@ export default function CollaboratorDialog({
       await onAddCollaborator(selectedEmail)
       setEmail('')
       toast.success('Collaborator added successfully')
-    } catch {
-      toast.error('Failed to add collaborator')
+    } catch (error: unknown) {
+      const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to add collaborator'
+      toast.error(errorMessage)
     } finally {
       setIsLoading(false)
     }
