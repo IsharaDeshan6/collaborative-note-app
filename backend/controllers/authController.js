@@ -103,3 +103,22 @@ export const getProfile = async (req, res, next) => {
     next(error);
   }
 };
+
+// @desc    Get all users (for collaborator selection)
+// @route   GET /api/auth/users
+// @access  Private
+export const getAllUsers = async (req, res, next) => {
+  try {
+    const users = await User.find().select('name email').sort({ name: 1 });
+
+    res.status(200).json(
+      users.map((user) => ({
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      }))
+    );
+  } catch (error) {
+    next(error);
+  }
+};

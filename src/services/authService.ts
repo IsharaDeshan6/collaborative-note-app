@@ -20,6 +20,11 @@ export const authService = {
     return response.data
   },
 
+  async getAllUsers(): Promise<User[]> {
+    const response = await api.get<User[]>('/auth/users')
+    return response.data
+  },
+
   setAuthData(data: AuthResponse): void {
     localStorage.setItem('token', data.token)
     localStorage.setItem('user', JSON.stringify(data.user))
