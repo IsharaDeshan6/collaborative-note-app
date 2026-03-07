@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FileText, Settings } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export default function Sidebar() {
@@ -47,15 +47,6 @@ export default function Sidebar() {
           )
         })}
       </nav>
-      <div className="border-t border-border/50 p-4">
-        <Link
-          to="/settings"
-          className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-secondary/50 hover:text-foreground hover:scale-[1.02]"
-        >
-          <Settings className="size-4 transition-transform group-hover:rotate-90 group-hover:scale-110" />
-          Settings
-        </Link>
-      </div>
     </aside>
   )
 }

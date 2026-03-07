@@ -216,20 +216,32 @@ export default function NoteEditor() {
 
             {/* Note editor */}
             <div className="space-y-6 rounded-2xl border bg-card/50 p-6 shadow-xl backdrop-blur-sm lg:p-8">
-              <Input
-                type="text"
-                placeholder="Note title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="border-0 bg-transparent px-0 text-3xl font-bold focus-visible:ring-0 lg:text-4xl"
-              />
+              <div>
+                <label htmlFor="note-title" className="mb-2 block text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  Title
+                </label>
+                <Input
+                  id="note-title"
+                  type="text"
+                  placeholder="Enter note title here..."
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="border-2 border-border/50 bg-muted/20 px-4 py-6 text-3xl font-bold focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:border-primary/50 rounded-lg transition-all hover:border-primary/30 lg:text-4xl"
+                />
+              </div>
               <div className="h-px bg-linear-to-r from-transparent via-border to-transparent" />
-              <Textarea
-                placeholder="Start writing your note..."
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                className="min-h-[500px] resize-none rounded-lg border-0 bg-muted/30 p-6 font-mono text-base leading-relaxed focus-visible:ring-2 focus-visible:ring-primary/20"
-              />
+              <div>
+                <label htmlFor="note-content" className="mb-2 block text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  Content
+                </label>
+                <Textarea
+                  id="note-content"
+                  placeholder="Start writing your note..."
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  className="min-h-[500px] resize-none rounded-lg border-0 bg-muted/30 p-6 font-mono text-base leading-relaxed focus-visible:ring-2 focus-visible:ring-primary/20"
+                />
+              </div>
             </div>
           </div>
         </main>
